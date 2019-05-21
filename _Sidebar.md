@@ -1,5 +1,9 @@
 * **Basics**
-  * [The XModule class](the-xmodule-class)
+  * [The `XModule` class](the-xmodule-class)
   * [Elements](elements)
   * [Building structures](building-structures)
   * [Constants](constants)
+* **Special elements**
+  * [Shared](shared)
+    * [`Link`](link)
+    * [`AjaxContent`](ajaxcontent)
