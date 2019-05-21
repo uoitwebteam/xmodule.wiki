@@ -9,3 +9,4 @@
     * [`AjaxContent`](ajaxcontent)
   * [Forms](forms)
     * [`Form`](form)
+    * [Foreground POST](foreground-post)
