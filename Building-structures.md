@@ -1,4 +1,4 @@
-To compile your elements into an XModule that can be rendered, they need to be added to a parent `XModule` class (such as the one created [here](#the-xmodule-class)) after they've been configured:
+To compile your elements into an XModule that can be rendered, they need to be added to a parent `XModule` class (such as the one created in ["The XModule class"](../the-xmodule-class)) after they've been configured:
 
 ```php
 $xmodule->setContent([$heading, $list]);
