@@ -24,7 +24,7 @@ Take for example the following JSON array of 'person' objects:
 
 We can create an XModule `Table` element from this array by using PHP's `array_map()` function to iteratively transform it. The properties of each of object become the row's `cells`, each object becomes one of the `rows`, and finally the rows are added to a table with the appropriate headings.
 
-Below is an example that demonstrates how such as structure might be achieved, as well as use of the shared `Link` element in order to make the table rows linkable.
+Below is an example that demonstrates how such as structure might be achieved, as well as use of the shared [`Link`](link) element in order to make the table rows linkable.
 
 First we import the needed elements – the base, the table elements, and link elements:
 
@@ -43,7 +43,7 @@ use \XModule\Shared\Link;
 use \XModule\Constants\LinkType;
 ```
 
-The first thing we'll need to create is a new `XModule` container for our table:
+The first thing we'll need to create is a new [`XModule`](the-xmodule-class) container for our table:
 
 ```php
 $xmodule = new XModule();
@@ -63,7 +63,7 @@ $rows = array_map(function ($person) {
 }, $data)
 ```
 
-Inside the `array_map()` callback function, we can extract the needed parts from each object and assign them to a `Link` and `TableCell`s:
+Inside the `array_map()` callback function, we can extract the needed parts from each object and assign them to a [`Link`](link) and `TableCell`s:
 
 ```php
 // ...function ($person) {
@@ -104,7 +104,7 @@ $table = new \XModule\Table([
 ]);
 ```
 
-Last but not least, the table must be added to the `XModule` instance:
+Last but not least, the table must be added to the [`XModule`](the-xmodule-class) instance:
 
 ```php
 $xmodule->addContent($table);
@@ -112,7 +112,7 @@ $xmodule->addContent($table);
 // $xmodule->setContent([ $table ]);
 ```
 
-To return a final JSON-encoded version of your XModule, be sure to call the `XModule` element's `render()` method to flatten its properties:
+To return a final JSON-encoded version of your XModule, be sure to call the [`XModule`](the-xmodule-class) element's `render()` method to flatten its properties:
 
 ```php
 echo json_encode($xmodule->render());
