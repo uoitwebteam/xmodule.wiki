@@ -24,7 +24,9 @@ Take for example the following JSON array of 'person' objects:
 
 We can create an XModule `Table` element from this array by using PHP's `array_map()` function to iteratively transform it. The properties of each of object become the row's `cells`, each object becomes one of the `rows`, and finally the rows are added to a table with the appropriate headings.
 
-Below is an example that demonstrates how such as structure might be achieved, as well as use of the shared [`Link`](link) element in order to make the table rows linkable.
+Below is an example that demonstrates how such as structure might be achieved, as well as use of the shared `Link` element in order to make the table rows linkable.
+
+## Imports
 
 First we import the needed elements – the base, the table elements, and link elements:
 
@@ -43,7 +45,9 @@ use \XModule\Shared\Link;
 use \XModule\Constants\LinkType;
 ```
 
-The first thing we'll need to create is a new [`XModule`](the-xmodule-class) container for our table:
+## Initialization and data parsing
+
+The first thing we'll need to create is a new `XModule` container for our table:
 
 ```php
 $xmodule = new XModule();
@@ -55,6 +59,8 @@ Assuming the raw JSON data is already stored in a variable called `$json`, we'll
 $data = json_decode($json, true);
 ```
 
+## Transform array into table rows with cells
+
 Next, the array of person objects stored in the `$data` variable will need to be transformed into an array of `TableRow` instances. We can use `array_map()` to walk along the array and return something new for each array item:
 
 ```php
@@ -63,7 +69,7 @@ $rows = array_map(function ($person) {
 }, $data)
 ```
 
-Inside the `array_map()` callback function, we can extract the needed parts from each object and assign them to a [`Link`](link) and `TableCell`s:
+Inside the `array_map()` callback function, we can extract the needed parts from each object and assign them to a `Link` and `TableCell`s:
 
 ```php
 // ...function ($person) {
@@ -90,6 +96,8 @@ Finally, we can assign the link and cells to a new `TableRow` instance and retur
 // ...}
 ```
 
+## Add rows to table with column headings
+
 To display the rows, we'll need a `Table` element to hold them. This is where we can use `TableColumnOption` elements to define the table's header row, as well as optionally give the table some heading text:
 
 ```php
@@ -104,7 +112,9 @@ $table = new \XModule\Table([
 ]);
 ```
 
-Last but not least, the table must be added to the [`XModule`](the-xmodule-class) instance:
+## Add table to module and render
+
+Last but not least, the table must be added to the `XModule` instance:
 
 ```php
 $xmodule->addContent($table);
@@ -112,13 +122,13 @@ $xmodule->addContent($table);
 // $xmodule->setContent([ $table ]);
 ```
 
-To return a final JSON-encoded version of your XModule, be sure to call the [`XModule`](the-xmodule-class) element's `render()` method to flatten its properties:
+To return a final JSON-encoded version of your XModule, be sure to call the `XModule` element's `render()` method to flatten its properties:
 
 ```php
 echo json_encode($xmodule->render());
 ```
 
-## Full example
+### Full example
 
 ```php
 /**
@@ -178,7 +188,7 @@ $xmodule->addContent($table);
 echo json_encode($xmodule->render());
 ```
 
-__Result:__
+### Result:
 
 ```json
 {
