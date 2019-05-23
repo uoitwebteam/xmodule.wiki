@@ -10,3 +10,5 @@
   * [Forms](forms)
     * [`Form`](form)
     * [Foreground POST](foreground-post)
+* **Complete examples**
+  * [Building a table](building-a-table)
