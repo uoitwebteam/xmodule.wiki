@@ -10,7 +10,7 @@ use \XModule\LinkButton;
 $linkbutton = new LinkButton();
 ```
 
-The classes have properties that are direct representations of the element's properties in the [XModule docs](https://xmodule-docs.modolabs.net). For example, a [`LinkButton`](https://xmodule-docs.modolabs.net/elements/link_button/) class will have a `disabled` property which receives a boolean value. __These values are accessible via "getter/setter" methods with names that follow a format of `get{PropertyName}`/`set{PropertyName}`:__
+The classes have properties that are direct representations of the element's properties in the [XModule docs](https://xmodule-docs.modolabs.net). For example, a [`LinkButton`](https://xmodule-docs.modolabs.net/elements/link_button/) class will have a `disabled` property which receives a boolean value. __These values are accessible via "setter" methods with names that follow a format of `set{PropertyName}`:__
 
 ```php
 $linkbutton->setDisabled(true);
